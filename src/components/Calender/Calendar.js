@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./Calendar.scss";
 
-// مثال على المناسبات
+
 const events = [
   { date: "2026-02-07", title: "Dad's Birthday" },
   { date: "2026-02-14", title: "Valentine's Day" },
@@ -17,14 +17,11 @@ const Calendar = () => {
   const today = new Date();
   const [selectedMonth, setSelectedMonth] = useState(today.getMonth());
   const [selectedYear, setSelectedYear] = useState(today.getFullYear());
-
-  // حساب عدد الأيام في الشهر
+  
   const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
 
-  // اليوم الأول من الشهر (0=Sunday, 1=Monday...)
   const firstDayIndex = new Date(selectedYear, selectedMonth, 1).getDay();
 
-  // إنشاء مصفوفة الأيام
   const daysArray = Array(firstDayIndex).fill(null)
     .concat(Array.from({ length: daysInMonth }, (_, i) => i + 1));
 
