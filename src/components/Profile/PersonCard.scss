@@ -1,0 +1,18 @@
+.person-card {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  width: 150px;
+  text-align: center;
+
+  .avatar {
+    width: 50px;
+    height: 50px;
+    background: #2c3e50;
+    color: white;
+    border-radius: 50%;
+    margin: auto;
+    line-height: 50px;
+    font-size: 20px;
+  }
+}

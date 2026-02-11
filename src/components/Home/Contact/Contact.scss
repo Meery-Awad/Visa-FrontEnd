@@ -1,0 +1,106 @@
+@import '../../../App.scss';
+
+.contact-page {
+    height: 60vh;
+    background: linear-gradient(135deg, $First_Color, $Second_Color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .contact-card {
+        position: relative;
+        background: #fff;
+        padding: 40px 30px;
+        border-radius: 16px;
+        width: 50%;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(171, 170, 194, 0.7),
+                    rgba(233, 235, 235, 0.7),
+                    transparent);
+            transform: skewX(-20deg);
+            animation: shine 2s linear infinite;
+        }
+
+
+        * {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .email {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: $First_Color;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: $Second_Color;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+
+            &:hover {
+                background: $First_Color;
+                transform: translateY(-2px);
+            }
+        }
+
+        .icon {
+            font-size: 40px;
+            color: $First_Color;
+            margin-bottom: 15px;
+        }
+    }
+
+    .fa-envelope {
+        margin: 0 5px;
+    }
+}
+
+@keyframes shine {
+    0% {
+        left: -75%;
+    }
+
+    100% {
+        left: 125%;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-page{
+    .contact-card {
+        width: 90%;
+    }
+}
+}

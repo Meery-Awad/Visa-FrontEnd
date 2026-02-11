@@ -1,0 +1,222 @@
+@import '../../App.scss';
+
+.Login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eaeaea;
+    gap: 20px;
+
+    .description {
+
+        padding: 20px;
+        border-radius: 10px;
+        // box-shadow: 2px 2px 5px 2px rgba(0,0,0,0.1);
+        color: #fff;
+        font-size: 2rem;
+        width: 40%;
+        height: 100vh;
+
+        text-align: center;
+        background-color: $First-Color;
+        clip-path: polygon(0 0,
+                75% 0,
+                100% 50%,
+                75% 100%,
+                0 100%);
+
+        h3 {
+            margin-bottom: 15px;
+            margin-top: 40%;
+        }
+
+        p {
+            font-size: 25px;
+            line-height: 1.5;
+
+        }
+
+        .arrow {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 50px;
+            display: inline-block;
+            animation: moveArrow 1.2s infinite ease-in-out;
+        }
+
+    }
+
+    @keyframes moveArrow {
+        0% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        50% {
+            transform: translateX(15px);
+            opacity: 0.6;
+        }
+
+        100% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+
+    .form {
+        box-shadow: 2px 4px 4px 4px $First-Color;
+        display: flex;
+        padding: 20px;
+        flex-direction: column;
+        width: 30%;
+        background-color: white;
+        margin: 0px auto;
+
+        h2 {
+            color: $Second-Color;
+        }
+
+        input {
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .age {
+            display: flex;
+            gap: 10px;
+
+            .date {
+                flex: 5;
+            }
+
+            .ageInput {
+                flex: 1;
+            }
+        }
+
+        .passwordField {
+            position: relative;
+
+            input {
+                width: 100%;
+                padding-right: 70px;
+            }
+
+            .showBtn {
+                position: absolute;
+                right: 5px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: #ddd;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+        }
+        
+
+        .imageUpload {
+            margin-top: 10px;
+
+            .preview {
+                display: flex;
+                align-items: center;
+                margin-top: 10px;
+                gap: 10px;
+
+                img {
+                    width: 60px;
+                    height: 60px;
+                    object-fit: cover;
+                    border-radius: 5px;
+                }
+
+                button {
+                    background-color: $alert-color;
+                    color: white;
+                    border: none;
+                    padding: 5px 10px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                }
+            }
+        }
+
+        .error {
+            color: $alert-color;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        button[type="submit"] {
+            margin-top: 10px;
+            padding: 12px;
+            background-color: $Second-Color;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+
+            &:hover {
+                background-color: darken($First-Color, 10%);
+            }
+        }
+
+        .toggle {
+            text-align: center;
+            margin-top: 15px;
+
+            span {
+                color: $First-Color;
+                cursor: pointer;
+                font-weight: bold;
+            }
+        }
+    }
+
+    // Responsive for small screens
+    @media (max-width: 900px) {
+        flex-direction: column;
+        align-items: center;
+
+        .description {
+            width: 80%;
+            margin-bottom: 20px;
+        }
+
+        .form {
+            width: 80%;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .description {
+            font-size: 14px;
+
+            p {
+                font-size: 14px;
+            }
+
+            .arrow {
+                font-size: 18px;
+            }
+        }
+
+        .form {
+            input {
+                padding: 8px 12px;
+            }
+
+            button[type="submit"] {
+                font-size: 14px;
+            }
+        }
+    }
+}

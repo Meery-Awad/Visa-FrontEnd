@@ -1,0 +1,63 @@
+@import '../../../App.scss';
+
+$overlay-color: rgba(28, 28, 28, 0.75);
+$text-color: #ffffff;
+
+.hero {
+    margin-top: 70px;
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    &__overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: $overlay-color;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    &__content {
+        max-width: 850px;
+        padding: 20px;
+        color: $text-color;
+    }
+
+    &__title {
+        font-size: 46px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    &__text {
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    &__btn {
+        margin-top: 25px;
+        padding: 14px 28px;
+        font-size: 18px;
+        border: none;
+        background-color: $Second-Color;
+        color: white;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background-color: darken($Second-Color, 10%);
+            transform: translateY(-2px);
+        }
+    }
+}

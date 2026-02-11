@@ -1,0 +1,314 @@
+@import '../../App.scss';
+
+.Header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: $First-Color;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  font-size: 1.2rem;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .no-arrow::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo-container {
+    .logo {
+      height: 110px;
+      margin-top: 25px;
+    }
+  }
+
+  .nav_noti {
+    display: flex;
+
+    .me-dropdown {
+      margin: 0 15px;
+      cursor: pointer;
+      color: #ffff;
+    }
+
+  }
+
+  .notifications {
+    margin: 32px 25px 0;
+    cursor: pointer;
+
+    .fa-bell {
+      font-size: 1.2rem;
+      color: #ffff;
+      cursor: pointer;
+
+    }
+
+    .notificationMarks {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 18px;
+      height: 18px;
+      background-color: $alert-color;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .NotiContainer {
+      max-height: 80vh;
+      overflow-y: auto;
+      width: 300px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .nav-menu {
+
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+
+      .nav-btn  {
+        text-decoration: none;
+        color: #fff;
+        padding: 2rem 1rem;
+        background-color: transparent;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+
+
+        &:hover {
+          color: $Second-Color;
+        }
+      }
+
+      .btn-login,
+      .btn-register,
+      .btn-logout {
+        border: none;
+        padding: 0.4rem 1rem;
+        border-radius: 6px;
+        text-decoration: none;
+        
+       text-align: center;
+        cursor: pointer;
+      }
+
+      .btn-login {
+        background-color: $Second-Color;
+        color: #fff;
+      }
+
+      .btn-register {
+        background-color: #fff;
+        color: $First-Color;
+        border: 1px solid $First-Color;
+      }
+
+      .btn-logout {
+        background-color: $Second-Color;
+        color: #fff;
+      }
+    }
+
+    &.open {
+      display: block;
+    }
+  }
+
+  .profile-dropdown {
+    .profileImg {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .profile-name {
+      color: #ffff;
+      font-weight: bold;
+      border-bottom: 1px solid $Second-Color;
+    }
+
+    .dropdown-item {
+      &:hover {
+        background-color: $Second-Color !important;
+        color: #fff !important;
+      }
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+color: #fff;
+    width: 50px;
+
+
+    svg {
+
+      height: 30px;
+      stroke: #ffff;
+
+    }
+  }
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 1rem;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+
+  &.fade-in {
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.5s ease;
+  }
+
+  &.fade-out {
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.5s ease;
+  }
+
+  .toast1 {
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: auto;
+
+    .toast-content1 {
+      strong {
+        display: block;
+        font-weight: 600;
+      }
+
+      p {
+        margin: 0.25rem 0;
+        font-size: 0.875rem;
+        color: #374151;
+      }
+
+      span {
+        font-size: 0.75rem;
+        color: #9ca3af;
+      }
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: #9ca3af;
+
+      &:hover {
+        color: #6b7280;
+      }
+    }
+  }
+}
+
+/* Responsive */
+/* Responsive */
+@media (max-width: 768px) {
+  .Header {
+    .menu-toggle {
+      display: block;
+    }
+
+    .notifications {
+      margin: 4px 5px 0;
+
+    }
+
+    .nav_noti {
+      .me-dropdown {
+        margin: 25px 20px;
+
+      }
+    }
+  }
+
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background-color: $First-Color;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    z-index: 999;
+
+    &.open {
+      display: flex;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px !important;
+    }
+
+    li a,
+    .btn-login,
+    .btn-register,
+    .btn-logout
+     {
+      width: 100%;
+      
+    }
+
+    li {
+      width: 100%;
+      height: 60px;
+    }
+  }
+
+
+  .notifications .NotiContaner {
+    width: 95vw;
+  }
+
+}

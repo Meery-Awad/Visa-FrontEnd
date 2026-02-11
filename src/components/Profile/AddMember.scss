@@ -1,0 +1,201 @@
+@import '../../App.scss';
+
+.AddMemberModal, .AddEvent {
+  z-index: 80000;
+  .stepper {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    padding: 0 10px;
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      flex: 1;
+
+      .step-number {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: #ccc;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        margin-bottom: 5px;
+        z-index: 1;
+      }
+
+      .step-label {
+        font-size: 12px;
+        text-align: center;
+        color: #555;
+      }
+
+      &.active .step-number {
+        background-color: $First-Color;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 15px;
+        right: -50%;
+        height: 3px;
+        width: 100%;
+        background-color: #ccc;
+        z-index: 0;
+      }
+
+      &:last-child::after {
+        display: none;
+      }
+
+      &.active::after {
+        background-color: $First-Color;
+      }
+    }
+  }
+
+  .modal-content {
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    border: none;
+  }
+
+
+  .media {
+    width: 130px;
+    height: 130px;
+  }
+ 
+
+  .modal-header {
+    border-bottom: none;
+    padding-bottom: 0;
+
+    .btn-close {
+    
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      opacity: 1;
+     
+
+      &:hover {
+        background-color: $First-Color;
+      }
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+  }
+
+  .modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: all 0.2s ease;
+      outline: none;
+
+      &:focus {
+        border-color: $Second-Color;
+        box-shadow: 0 0 8px $Second-Color;
+      }
+    }
+
+    textarea {
+      grid-column: span 2;
+      resize: none;
+      height: 90px;
+
+      @media (max-width: 600px) {
+        grid-column: 1;
+      }
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .alive-check {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: #555;
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: $Second-Color;
+      }
+    }
+  }
+
+  .modal-footer {
+    border-top: none;
+    padding-top: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    button {
+      min-width: 100px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+
+      &.btn-primary {
+        background: $First-Color;
+        border: none;
+        color: white;
+
+        &:hover {
+          background: $First-Color;
+        }
+      }
+
+      &.btn-success{
+        background-color: $First-Color;
+      }
+      &.btn-secondary {
+        background: #f0f0f0;
+        border: none;
+        color: #333;
+
+        &:hover {
+          background: #e0e0e0;
+        }
+      }
+    }
+  }
+}

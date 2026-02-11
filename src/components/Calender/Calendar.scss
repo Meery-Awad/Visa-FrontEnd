@@ -1,0 +1,78 @@
+@import '../../App.scss';
+
+.calendar-page {
+  max-width: 800px;
+  margin: 2rem auto;
+  margin-top: $top;
+  padding: 1rem;
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: $First-Color;
+    }
+  
+    button {
+      padding: 0.5rem 1rem;
+      border: none;
+      background-color: $Second-Color;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+
+      &:hover {
+        background-color: darken($Second-Color, 10%);
+      }
+    }
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+
+    .day-name {
+      font-weight: bold;
+      text-align: center;
+      padding: 5px 0;
+      background-color: $Second-Color;
+      color: #fff;
+      border-radius: 5px;
+    }
+
+    .day-cell {
+      min-height: 80px;
+      border: 1px solid $First-Color;
+      border-radius: 5px;
+      padding: 5px;
+      position: relative;
+
+      &.empty {
+        background-color: #f9f9f9;
+        border: none;
+      }
+
+      .day-number {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .event {
+        background-color: $First-Color;
+        color: #fff;
+        font-size: 0.75rem;
+        padding: 2px 4px;
+        border-radius: 4px;
+        margin-bottom: 2px;
+      }
+    }
+  }
+}
